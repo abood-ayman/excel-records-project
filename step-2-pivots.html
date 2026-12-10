@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الخطوة ٢: الجداول المحورية — مشروع السجلات</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">مشروع السجلات</a>
+  <span class="spacer"></span>
+  <nav>
+    <a href="index.html">نظرة عامة</a>
+    <a href="step-1-clean.html">التنظيف</a>
+    <a class="on" href="step-2-pivots.html">الجداول المحورية</a>
+    <a href="step-3-report.html">التقرير</a>
+    <a href="show.html">إزاي توريه</a>
+  </nav>
+</header>
+<main>
+
+<h1>الخطوة ٢: الجداول المحورية والأسئلة الإدارية</h1>
+<p class="lead">الهدف من الخطوة دي: تحوّل ٦٢٠ صف إلى خمس إجابات. الإدارة مش عايزة الصفوف، عايزة أرقام تجاوب على أسئلة محددة. كل سؤال هنا بيتجاوب عليه بجدول محوري واحد على الشيت النضيف.</p>
+
+<div class="stepbox">
+  <span class="k">الأساسيات</span>
+  الجدول المحوري بيتعمل من <code>Insert</code> ثم <code>PivotTable</code>، وتختار إنه يتبني على جدول <code>records</code>. بعد كده عندك أربع مناطق: <code>Filters</code> و<code>Columns</code> و<code>Rows</code> و<code>Values</code>. كل سؤال تحت بيقولك إيه اللي تحطه فين. خليك باني كل جدول في شيت منفصل ومسمّيه باسم السؤال، عشان تعرف ترجع له.
+</div>
+
+<div class="stepbox warn">
+  <span class="k">قاعدة ثابتة</span>
+  الكمية لازم تكون <code>Sum</code> مش <code>Count</code>. لو لقيت الجدول بيعرض عدد صفوف بدل مجموع كميات، يبقى إكسل فهم العمود كنص أو إنك اخترت الدالة الغلط من <code>Value Field Settings</code>.
+</div>
+
+<h2>السؤال ١: إيه حجم الحركة في كل فئة؟</h2>
+<div class="stepbox">
+  <span class="k">الهدف</span>
+  تعرف أي فئة بتتحرك أكتر، وأي فئة بتتصرف أكتر من اللي بتتورد.
+</div>
+<div class="stepbox">
+  <span class="k">المطلوب</span>
+  <ol>
+    <li>جدول محوري جديد على <code>records</code>.</li>
+    <li><code>الفئة الموحدة</code> في <code>Rows</code>.</li>
+    <li><code>نوع الحركة</code> في <code>Columns</code>.</li>
+    <li><code>الكمية</code> في <code>Values</code> بدالة <code>Sum</code>.</li>
+    <li>ضيف صف إجمالي (<code>Grand Total</code>) وشوف المجاميع.</li>
+  </ol>
+</div>
+<div class="stepbox check">
+  <span class="k">إزاي تتأكد</span>
+  عندك ٤ صفوف فئات بس. صف <b>معدات كهربائية</b> لازم يطلع <b>٣٢٬٨٨٨</b> وارد و<b>٥٬٦٤٠</b> صادر. ومجموع الوارد في كل الفئات لازم يساوي <b>١٠٤٬٩٣٧</b>، والصادر <b>٢٠٬٢٥٢</b>. لو المجاميع مختلفة، ارجع للخطوة ١.
+</div>
+<div class="stepbox warn">
+  <span class="k">أشهر غلطة</span>
+  إنك تحط الفئة الخام (اللي فيها ١١ شكلاً) بدل الفئة الموحدة، فتطلعلك فئات مكررة ومجزأة. الغلطة التانية: <code>Count</code> بدل <code>Sum</code>، فتطلعلك أعداد حركات مش كميات.
+</div>
+<div class="stepbox q">
+  <span class="k">سؤال فهم</span>
+  فئة عندها وارد ٣٢٬٨٨٨ وصادر ٥٬٦٤٠. إيه اللي الرقم ده بيقوله للإدارة؟
+  <details><summary>الإجابة</summary>إن الفئة دي بتتورد بكميات كبيرة وبتتصرف بنسبة صغيرة منها، يعني فيه مخزون متراكم. القرار مش بالضرورة «قلل الشراء»، لأن ممكن يكون ده مخزون أمان لموسم. الأهم إن الرقم بقى واضح وقدام الإدارة.</details>
+</div>
+
+<h2>السؤال ٢: إيه أعلى ٥ أصناف بتتصرف؟</h2>
+<div class="stepbox">
+  <span class="k">الهدف</span>
+  تعرف الأصناف اللي بتتحرك بسرعة، عشان تتابعها وتضمن إنها مش بتخلص.
+</div>
+<div class="stepbox">
+  <span class="k">المطلوب</span>
+  <ol>
+    <li><code>اسم الصنف</code> في <code>Rows</code>.</li>
+    <li><code>نوع الحركة</code> في <code>Filters</code>، واختار <b>صادر</b> بس.</li>
+    <li><code>الكمية</code> في <code>Values</code> بدالة <code>Sum</code>.</li>
+    <li>رتّب تنازلي، وخد أعلى ٥ بس.</li>
+  </ol>
+</div>
+<div class="stepbox check">
+  <span class="k">إزاي تتأكد</span>
+  أعلى صنف منصرف لازم يكون <b>منشار كهربائي</b> بكمية <b>٢٬٥٦٢</b>. ومجموع كل الصادر في الجدول لازم يساوي <b>٢٠٬٢٥٢</b> قبل ما تقتصر على أعلى ٥.
+</div>
+<div class="stepbox warn">
+  <span class="k">أشهر غلطة</span>
+  إنك تنسى فلتر الصادر، فيطلعلك ترتيب بيخلط الوارد بالصادر، والنتيجة أصناف بتتورد أكتر مش بتتصرف أكتر. غلطة تانية: إنك تنسى إن اسم الصنف كان فيه مسافات زيادة، فتطلعلك نفس الصنف مرتين.
+</div>
+<div class="stepbox q">
+  <span class="k">سؤال فهم</span>
+  ليه بنفلتر على الصادر قبل الترتيب؟
+  <details><summary>الإجابة</summary>لأن السؤال عن الاستهلاك مش عن التوريد. من غير الفلتر، الجدول بيجمع الحركتين مع بعض، وأعلى رقم بيبقى للصنف اللي بيتشترى أكتر، وده مش اللي بيسأل عنه السؤال.</details>
+</div>
+
+<h2>السؤال ٣: إيه شكل الحركة على مدار الشهور؟</h2>
+<div class="stepbox">
+  <span class="k">الهدف</span>
+  تشوف الموسمية: فيه شهور بيرتفع فيها الصرف؟ فيه شهر توريد كبير؟
+</div>
+<div class="stepbox">
+  <span class="k">المطلوب</span>
+  <ol>
+    <li>اعمل عمود مساعد للشهر من عمود التاريخ، أو استخدم <code>Group</code> جوه الجدول المحوري واختار <code>Months</code> و<code>Years</code>.</li>
+    <li>الشهر في <code>Rows</code>، و<code>نوع الحركة</code> في <code>Columns</code>، و<code>الكمية</code> في <code>Values</code> بدالة <code>Sum</code>.</li>
+  </ol>
+</div>
+<div class="stepbox check">
+  <span class="k">إزاي تتأكد</span>
+  عندك <b>٩ شهور</b> من يناير لسبتمبر ٢٠٢٥. شهر <b>أغسطس</b> لازم يطلع <b>٩٬٨٩٥</b> وارد و<b>٣٬٠٥٨</b> صادر. مجموع صفوف الشهور كلها = <b>١٠٣٬٠٤٦</b> وارد و<b>١٩٬٨٥٣</b> صادر.
+</div>
+<div class="stepbox warn">
+  <span class="k">أشهر غلطة</span>
+  إن الفرق بين مجموع الشهور والإجمالي الكلي يعدّي عليك من غير ما تلاحظ. الفرق هنا مش خطأ: هو <b>١٧ صف</b> تاريخهم فاضي، فمش داخلين في التجميع الشهري. المحلل الشاطر بيشرح الفرق، مش بيعدّيه.
+</div>
+<div class="stepbox q">
+  <span class="k">سؤال فهم</span>
+  الفرق بين مجموع الشهور والإجمالي الكلي ١٬٨٩١ في الوارد. من غير ما تبص على البيانات، إيه التفسير المحتمل؟
+  <details><summary>الإجابة</summary>إن فيه صفوف دخلت في الإجمالي الكلي لكن مش في التجميع الشهري، وغالبًا تاريخها ناقص. الحل إنك تذكرهم في التقرير كصفوف مستبعدة من التحليل الزمني، وعددهم معروف من الخطوة ١.</details>
+</div>
+
+<h2>السؤال ٤: إيه الأصناف اللي رصيدها سالب أو صفر؟</h2>
+<div class="stepbox">
+  <span class="k">الهدف</span>
+  تكتشف صنف اتصرف أكتر من اللي اتورّد. الرقم ده مؤشر مشكلة في التسجيل أو في الجرد، ومش مجرد رقم غريب.
+</div>
+<div class="stepbox">
+  <span class="k">المطلوب</span>
+  <ol>
+    <li><code>اسم الصنف</code> في <code>Rows</code>، و<code>نوع الحركة</code> في <code>Columns</code>، و<code>الكمية</code> في <code>Values</code> بدالة <code>Sum</code>.</li>
+    <li>ضيف عمود محسوب بره الجدول: <code>وارد − صادر</code>.</li>
+    <li>رتّب بالعمود المحسوب تصاعدي، وشوف أقل الأصناف.</li>
+  </ol>
+</div>
+<div class="stepbox check">
+  <span class="k">إزاي تتأكد</span>
+  لازم يطلعلك صنف واحد بس رصيده سالب: <b>منشار كهربائي</b> بـ<b>−٤٥٨</b>. لو طلعلك أكتر من صنف، راجع توحيد أسماء الأصناف في الخطوة ١.
+</div>
+<div class="stepbox warn">
+  <span class="k">أشهر غلطة</span>
+  إنك تشوف الرقم السالب وتعدّله أو تشيله من الجدول. الرقم السالب معلومة، مش خطأ في الجدول. الغلطة الحقيقية إنك تسيبه في التقرير من غير تفسير.
+</div>
+<div class="stepbox q">
+  <span class="k">سؤال فهم</span>
+  إيه التفسيرات المحتملة لرصيد سالب في سجل مخزن؟
+  <details><summary>الإجابة</summary>إما حركة صادر اتسجلت مرتين، أو وارد لسه متسجلش، أو رصيد افتتاحي ناقص في بداية الفترة. المهم في التقرير إنك تقول إن ده يحتاج مراجعة، مش إنك تخمّن سبب واحد وتقدمه كحقيقة.</details>
+</div>
+
+<h2>السؤال ٥: إيه جودة البيانات اللي وصلتك؟</h2>
+<div class="stepbox">
+  <span class="k">الهدف</span>
+  الإدارة لازم تعرف إن الأرقام دي مبنية على ملف فيه مشاكل، وإن فيه جزء اتصحح. ده جزء من الشغل، مش اعتراف بضعف.
+</div>
+<div class="stepbox">
+  <span class="k">المطلوب</span>
+  <p>حوّل اللي عملته في الخطوة ١ لأرقام جاهزة للتقرير:</p>
+  <table>
+    <tr><th>المشكلة</th><th>العدد</th><th>النسبة</th></tr>
+    <tr><td>صفوف مكررة اتشالت</td><td>٨٠ من ٧٠٠</td><td>١١٪</td></tr>
+    <tr><td>صفوف كمية غير مسجلة</td><td>٣٩ من ٦٢٠</td><td>٦٪</td></tr>
+    <tr><td>صفوف تاريخ غير مسجل</td><td>١٧ من ٦٢٠</td><td>٣٪</td></tr>
+    <tr><td>أشكال مختلفة للفئات</td><td>١١ شكلاً لـ٤ فئات</td><td>—</td></tr>
+  </table>
+</div>
+<div class="stepbox check">
+  <span class="k">إزاي تتأكد</span>
+  الأرقام دي لازم تطابق اللي في شيت <code>excluded</code> واللي في ملاحظات التنظيف. لو النسبة مختلفة، يبقى المقام اللي قسمته عليه غلط (٧٠٠ قبل التنظيف، ٦٢٠ بعده).
+</div>
+<div class="stepbox warn">
+  <span class="k">أشهر غلطة</span>
+  إنك تقول «البيانات كانت وحشة» من غير أرقام. جملة زي «١١٪ من الصفوف كانت مكررة» بتخلي الشغل مقنع، وجملة «الملف كان مليان أخطاء» مبتقولش حاجة.
+</div>
+<div class="stepbox q">
+  <span class="k">سؤال فهم</span>
+  ليه نسبة التكرار بتتحسب على ٧٠٠، ونسبة الصفوف الناقصة على ٦٢٠؟
+  <details><summary>الإجابة</summary>لأن كل نسبة بتتحسب على الأساس اللي بتوصفه. التكرار حصل في الملف الأصلي اللي فيه ٧٠٠ صف. النقص اتقاس بعد التنظيف على ٦٢٠ حركة حقيقية. لو حسبت الاتنين على نفس المقام، واحدة منهم هتبقى مضللة.</details>
+</div>
+
+<h2>خلصت الخطوة ٢ لما:</h2>
+<label class="task"><input type="checkbox" class="save-check" data-key="s2-1"> جدول الفئات بيطلع ٤ صفوف ومجاميعه مطابقة للإجمالي</label>
+<label class="task"><input type="checkbox" class="save-check" data-key="s2-2"> أعلى ٥ أصناف منصرفة محسوبة، وأعلى صنف منشار كهربائي ٢٬٥٦٢</label>
+<label class="task"><input type="checkbox" class="save-check" data-key="s2-3"> جدول شهري فيه ٩ شهور، والفرق بينه وبين الإجمالي مفسّر</label>
+<label class="task"><input type="checkbox" class="save-check" data-key="s2-4"> لقيت الصنف اللي رصيده سالب، وسجلت إنه محتاج مراجعة</label>
+<label class="task"><input type="checkbox" class="save-check" data-key="s2-5"> أرقام جودة البيانات جاهزة بالنسب</label>
+
+<div class="pager">
+  <a class="btn ghost" href="step-1-clean.html">رجوع للتنظيف</a>
+  <a class="btn" href="step-3-report.html">الخطوة ٣: التقرير</a>
+</div>
+
+<footer class="foot">
+  بيانات مصطنعة. المشروع من تصميم Abdullah Ayman.
+</footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>
