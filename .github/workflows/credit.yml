@@ -1,0 +1,40 @@
+name: credit
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib, os
+          OLD = 'إعداد Abdullah Ayman بمساعدة فريقه'
+          NEW = 'إعداد Abdullah Ayman بمساعدة رفيق، مساعدي'
+          subs = [(OLD + '.', NEW + '.'), (OLD, NEW),
+                  ("Rafeeq, Abood's AI assistant", 'Rafeeq, my assistant'),
+                  ('my team', 'Rafeeq, my assistant')]
+          n = 0
+          for p in pathlib.Path('.').rglob('*'):
+              if not p.is_file() or '.git/' in str(p):
+                  continue
+              if p.suffix.lower() not in ('.html', '.md', '.yml', '.js', '.css', '.txt'):
+                  continue
+              t = p.read_text(encoding='utf-8', errors='ignore')
+              o = t
+              for a, b in subs:
+                  t = t.replace(a, b)
+              if t != o:
+                  p.write_text(t, encoding='utf-8')
+                  n += 1
+                  print('changed', p)
+          print('total', n)
+          os.remove('.github/workflows/credit.yml')
+          PY
+      - run: |
+          git config user.name "abood-ayman"
+          git config user.email "abood-ayman@users.noreply.github.com"
+          git add -A
+          git commit -m "Credit line: Rafeeq, my assistant" || echo "nothing to commit"
+          git push
